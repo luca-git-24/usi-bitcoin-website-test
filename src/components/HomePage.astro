@@ -206,6 +206,9 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
     }
     .team-group {
       grid-column: span var(--s2);
+      border-top: 2px solid rgb(0 0 0 / 0.1);
+      background: linear-gradient(#f97316, #f97316) 0 0 / 48px 2px no-repeat;
+      background-origin: border-box;
     }
     @media (min-width: 640px) {
       .team-group { grid-column: span var(--s3); }
@@ -428,7 +431,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
           <div class="team-groups grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 md:grid-cols-6">
           {teamGroups.map((group) => (
           <div
-            class="team-group border-t-2 border-orange-500 pt-4"
+            class="team-group pt-4"
             style={`--s2:${Math.min(group.members.length, 2)};--s3:${Math.min(group.members.length, 3)};--s6:${Math.min(group.members.length, 6)}`}
           >
           {group.title && (
@@ -438,7 +441,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
             {group.members.map((m) => {
               const url = m.linkedinUrl?.trim();
               const Tag = url ? "a" : "div";
-              const cardClass = `flex h-full flex-col items-center rounded-xl border border-ink/10 bg-gray-50 p-5 text-center${
+              const cardClass = `relative flex h-full flex-col items-center rounded-xl border border-ink/10 bg-gray-50 p-5 text-center${
                 url
                   ? " transition hover:-translate-y-0.5 hover:border-orange-500/40 hover:bg-white hover:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
                   : ""
@@ -457,8 +460,13 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
               return (
                 <li class="h-full">
                   <Tag class={cardClass} {...tagProps}>
+                    {url && (
+                      <svg class="absolute right-3 top-3 h-4 w-4 text-ink/30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+                      </svg>
+                    )}
                     {m.photo?.trim() ? (
-                      <span class="mb-3 inline-flex h-16 w-16 shrink-0 isolate overflow-hidden rounded-lg bg-ink/10">
+                      <span class="mb-3 inline-flex h-20 w-20 shrink-0 isolate overflow-hidden rounded-lg bg-ink/10">
                         <img
                           src={asset(m.photo.trim())}
                           alt=""
@@ -471,7 +479,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                       </span>
                     ) : (
                       <div
-                        class="mb-3 flex aspect-square h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-ink/10 text-sm font-bold text-ink/40"
+                        class="mb-3 flex aspect-square h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-ink/10 text-sm font-bold text-ink/40"
                         aria-hidden="true"
                       >
                         {m.name.split(/\s+/).map((w: string) => w[0]).join("").slice(0, 2).toUpperCase()}
