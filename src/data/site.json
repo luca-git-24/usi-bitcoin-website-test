@@ -1,8 +1,7 @@
 {
   "hero": {
-    "title": "Bitcoin USI Club",
-    "tagline": "Bitcoin e finanza digitale · USI · Lugano",
-    "description": "Primo Bitcoin University Club in Svizzera"
+    "tagline": "Primo Bitcoin University Club in Svizzera · USI · Lugano",
+    "description": "Impara Bitcoin con studenti e professionisti"
   },
   "heroStats": {
     "events": "Eventi",
