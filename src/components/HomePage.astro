@@ -404,7 +404,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
           {team.intro && (
             <p class="mb-12 max-w-2xl text-sm text-ink/55">{team.intro}</p>
           )}
-          <ul class="team-scroll -mx-1 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-4 pt-1">
+          <ul data-team-autoscroll class="team-scroll -mx-1 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-4 pt-1">
             {team.members.map((m) => {
               const url = m.linkedinUrl?.trim();
               const Tag = url ? "a" : "div";
@@ -704,3 +704,65 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
   </div><!-- /dark section -->
 
 </Layout>
+
+<script>
+  // Scorrimento automatico della lista Team: si ferma con mouse sopra, tocco o focus,
+  // riparte da solo; ricomincia senza salti grazie a una copia nascosta delle card.
+  const list = document.querySelector<HTMLUListElement>("[data-team-autoscroll]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (list && !reduceMotion && list.scrollWidth > list.clientWidth + 4) {
+    const originals = [...list.children];
+    originals.forEach((li) => {
+      const copy = li.cloneNode(true) as HTMLElement;
+      copy.setAttribute("aria-hidden", "true");
+      copy.setAttribute("inert", "");
+      copy.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
+      list.appendChild(copy);
+    });
+    list.style.scrollSnapType = "none";
+
+    const SPEED = 35; // pixel al secondo
+    let pos = list.scrollLeft;
+    let paused = false;
+    let resumeTimer: number | undefined;
+    let last = performance.now();
+    let visible = true;
+
+    const loopWidth = () => {
+      const first = list.children[0] as HTMLElement;
+      const firstCopy = list.children[originals.length] as HTMLElement;
+      return firstCopy.offsetLeft - first.offsetLeft;
+    };
+    const pause = () => { paused = true; window.clearTimeout(resumeTimer); };
+    const resumeLater = (ms = 1500) => {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => { pos = list.scrollLeft; paused = false; }, ms);
+    };
+
+    list.addEventListener("mouseenter", pause);
+    list.addEventListener("mouseleave", () => resumeLater(300));
+    list.addEventListener("touchstart", pause, { passive: true });
+    list.addEventListener("touchend", () => resumeLater(2500), { passive: true });
+    list.addEventListener("focusin", pause);
+    list.addEventListener("focusout", () => resumeLater(300));
+    list.addEventListener("wheel", () => { pause(); resumeLater(2500); }, { passive: true });
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(list);
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 100) / 1000;
+      last = now;
+      const w = loopWidth();
+      if (!paused && visible) {
+        pos += SPEED * dt;
+        if (pos >= w) pos -= w;
+        list.scrollLeft = pos;
+      } else if (list.scrollLeft >= w) {
+        list.scrollLeft -= w;
+        pos = list.scrollLeft;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+</script>
