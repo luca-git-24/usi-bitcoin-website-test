@@ -425,14 +425,14 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
           {team.intro && (
             <p class="mb-12 max-w-2xl text-sm text-ink/55">{team.intro}</p>
           )}
-          <div class="team-groups grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 md:grid-cols-6">
+          <div class="team-groups grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 md:grid-cols-6">
           {teamGroups.map((group) => (
           <div
-            class="team-group"
+            class="team-group border-t-2 border-orange-500 pt-4"
             style={`--s2:${Math.min(group.members.length, 2)};--s3:${Math.min(group.members.length, 3)};--s6:${Math.min(group.members.length, 6)}`}
           >
           {group.title && (
-            <h3 class="col-span-full mb-4 text-xs font-bold uppercase tracking-[0.2em] text-ink/45">{group.title}</h3>
+            <h3 class="col-span-full mb-5 text-sm font-black uppercase tracking-[0.15em] text-ink">{group.title}</h3>
           )}
           <ul class="team-group__list col-span-full gap-y-5">
             {group.members.map((m) => {
@@ -477,11 +477,11 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                         {m.name.split(/\s+/).map((w: string) => w[0]).join("").slice(0, 2).toUpperCase()}
                       </div>
                     )}
-                    <p class="text-sm font-bold leading-tight text-ink">
+                    <p class="min-h-[2.5em] text-sm font-bold leading-tight text-ink">
                       <span class="block">{firstName}</span>
                       {lastName && <span class="block">{lastName}</span>}
                     </p>
-                    {m.role && <p class="mt-auto pt-2 text-xs text-ink/55">{m.role}</p>}
+                    <p class="mt-auto min-h-[2.5rem] pt-2 text-xs leading-4 text-ink/55">{m.role}</p>
                   </Tag>
                 </li>
               );
