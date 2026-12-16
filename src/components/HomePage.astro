@@ -142,11 +142,38 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                 ))}
               </ul>
             </div>
+            <button
+              type="button"
+              class="partner-carousel__toggle"
+              aria-pressed="false"
+              aria-label={en ? "Pause the supporters logos" : "Ferma lo scorrimento dei loghi"}
+            >
+              <svg class="partner-carousel__icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+              </svg>
+              <svg class="partner-carousel__icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
     )}
   </HeroParallax>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll(".partner-carousel").forEach(function (carousel) {
+        var btn = carousel.querySelector(".partner-carousel__toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          var paused = carousel.classList.toggle("is-paused");
+          btn.setAttribute("aria-pressed", paused ? "true" : "false");
+        });
+      });
+    })();
+  </script>
 
   <style>
     .partner-carousel__viewport {
@@ -173,8 +200,45 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
       white-space: nowrap;
     }
 
-    .partner-carousel:hover .partner-carousel__track {
+    .partner-carousel:hover .partner-carousel__track,
+    .partner-carousel.is-paused .partner-carousel__track {
       animation-play-state: paused;
+    }
+
+    /* Pulsante pausa/play: su telefono l'hover non esiste, così si può fermare la fascia */
+    .partner-carousel {
+      position: relative;
+    }
+    .partner-carousel__toggle {
+      position: absolute;
+      top: 50%;
+      right: 0.75rem;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: 1px solid rgb(255 255 255 / 0.5);
+      background: rgb(0 0 0 / 0.45);
+      color: #fff;
+      backdrop-filter: blur(4px);
+      transition: background-color 0.2s;
+    }
+    .partner-carousel__toggle:hover {
+      background: rgb(0 0 0 / 0.65);
+    }
+    .partner-carousel__toggle:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+    .partner-carousel__icon-play,
+    .partner-carousel.is-paused .partner-carousel__icon-pause {
+      display: none;
+    }
+    .partner-carousel.is-paused .partner-carousel__icon-play {
+      display: block;
     }
 
     @keyframes partner-marquee {
@@ -198,6 +262,9 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
       }
       .partner-carousel:hover .partner-carousel__track {
         animation-play-state: running;
+      }
+      .partner-carousel__toggle {
+        display: none;
       }
     }
 
