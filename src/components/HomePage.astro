@@ -311,6 +311,46 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
       scrollbar-width: thin;
       scrollbar-color: rgb(251 94 18 / 0.6) transparent;
     }
+    /* Segnale "scorri": sfumatura bianca e freccia a destra, solo se ci sono card nascoste */
+    .team-group__scroller {
+      position: relative;
+      min-width: 0;
+    }
+    .team-group__scroller::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -6px;
+      bottom: 0.75rem;
+      width: 3rem;
+      background: linear-gradient(to right, rgb(255 255 255 / 0), #fff);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .team-group__more {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: #fb5e12;
+      color: #fff;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s;
+    }
+    .team-group__scroller.has-more::after,
+    .team-group__scroller.has-more .team-group__more {
+      opacity: 1;
+    }
     .team-group__list > li {
       flex: 0 0 calc((100cqw - var(--gaps) * 1.25rem) / var(--vis));
       min-width: 0;
@@ -537,7 +577,8 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
           {group.title && (
             <h3 class="col-span-full mb-5 text-sm font-black uppercase tracking-[0.15em] text-ink">{group.title}</h3>
           )}
-          <ul class="team-group__list col-span-full">
+          <div class="team-group__scroller col-span-full">
+          <ul class="team-group__list">
             {group.members.map((m) => {
               const url = m.linkedinUrl?.trim();
               const Tag = url ? "a" : "div";
@@ -599,6 +640,12 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
               );
             })}
           </ul>
+          <span class="team-group__more" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </span>
+          </div>
           </div>
           ))}
           </div>
@@ -849,5 +896,25 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
     </footer>
 
   </div><!-- /dark section -->
+
+  <script is:inline>
+    (function () {
+      var scrollers = document.querySelectorAll(".team-group__scroller");
+      function update(sc) {
+        var list = sc.querySelector(".team-group__list");
+        if (!list) return;
+        var more = list.scrollLeft + list.clientWidth < list.scrollWidth - 8;
+        sc.classList.toggle("has-more", more);
+      }
+      scrollers.forEach(function (sc) {
+        var list = sc.querySelector(".team-group__list");
+        if (!list) return;
+        list.addEventListener("scroll", function () { update(sc); }, { passive: true });
+        update(sc);
+      });
+      window.addEventListener("resize", function () { scrollers.forEach(update); });
+      window.addEventListener("load", function () { scrollers.forEach(update); });
+    })();
+  </script>
 
 </Layout>
