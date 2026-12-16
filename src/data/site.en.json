@@ -107,11 +107,11 @@
       { "name": "Matteo Nardin", "role": "Vice President", "area": "Board" },
       { "name": "Georgy Karavaev", "role": "Treasurer & BD/Growth", "area": "Board" },
       { "name": "Vittorio Ricatto", "role": "Manager", "area": "Board" },
-      { "name": "Anna Firsenko", "role": "", "area": "Marketing" },
-      { "name": "Emil Joshy", "role": "", "area": "Education & Research" },
+      { "name": "Anna Firsenko", "role": "Co-Head", "area": "Marketing" },
+      { "name": "Emil Joshy", "role": "Co-Head", "area": "Education & Research" },
       { "name": "Edoardo Spagnoli", "role": "", "area": "Education & Research" },
-      { "name": "Valentina Benedini", "role": "", "area": "Events" },
-      { "name": "Alessandro Ceretti", "role": "", "area": "Events" },
+      { "name": "Valentina Benedini", "role": "Co-Head", "area": "Events" },
+      { "name": "Alessandro Ceretti", "role": "Co-Head", "area": "Events" },
       { "name": "?", "role": "", "area": "Financial Markets" },
       { "name": "?", "role": "", "area": "Financial Markets" }
     ]
