@@ -103,9 +103,9 @@
     "sectionTitle": "Team",
     "intro": "The board and the operating teams that run the club.",
     "members": [
-      { "name": "Luca Agliati", "role": "President", "area": "Board" },
-      { "name": "Matteo Nardin", "role": "Vice President", "area": "Board" },
-      { "name": "Georgy Karavaev", "role": "Treasurer & BD/Growth", "area": "Board" },
+      { "name": "Luca Agliati", "role": "President\nCo-Head Edu", "area": "Board" },
+      { "name": "Matteo Nardin", "role": "Vice President\nCo-Head Markets", "area": "Board" },
+      { "name": "Georgy Karavaev", "role": "Treasurer\nCo-Head Marketing", "area": "Board" },
       { "name": "Vittorio Ricatto", "role": "Manager", "area": "Board" },
       { "name": "Anna Firsenko", "role": "Co-Head", "area": "Marketing" },
       { "name": "Emil Joshy", "role": "Co-Head", "area": "Education & Research" },
