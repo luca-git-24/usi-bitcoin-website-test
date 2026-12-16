@@ -108,14 +108,12 @@
       { "name": "Georgy Karavaev", "role": "Tesoriere & BD/Growth", "area": "Board" },
       { "name": "Vittorio Ricatto", "role": "Manager", "area": "Board" },
       { "name": "Anna Firsenko", "role": "", "area": "Marketing" },
-      { "name": "Valentina Benedini", "role": "", "area": "Marketing" },
-      { "name": "Alessandro Ceretti", "role": "", "area": "Marketing" },
       { "name": "Emil Joshy", "role": "", "area": "Educazione & Ricerca" },
       { "name": "Edoardo Spagnoli", "role": "", "area": "Educazione & Ricerca" },
-      { "name": "Nome Cognome", "role": "", "area": "Eventi" },
-      { "name": "Nome Cognome", "role": "", "area": "Eventi" },
-      { "name": "Nome Cognome", "role": "", "area": "Mercati Finanziari" },
-      { "name": "Nome Cognome", "role": "", "area": "Mercati Finanziari" }
+      { "name": "Valentina Benedini", "role": "", "area": "Eventi" },
+      { "name": "Alessandro Ceretti", "role": "", "area": "Eventi" },
+      { "name": "?", "role": "", "area": "Mercati Finanziari" },
+      { "name": "?", "role": "", "area": "Mercati Finanziari" }
     ]
   },
   "seo": {
