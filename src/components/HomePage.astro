@@ -311,7 +311,7 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
       scrollbar-width: thin;
       scrollbar-color: rgb(251 94 18 / 0.6) transparent;
     }
-    /* Segnale "scorri": sfumatura bianca e freccia a destra, solo se ci sono card nascoste */
+    /* Segnale "scorri": sfumatura bianca a destra, solo se ci sono card nascoste */
     .team-group__scroller {
       position: relative;
       min-width: 0;
@@ -328,27 +328,7 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
       opacity: 0;
       transition: opacity 0.2s;
     }
-    .team-group__more {
-      position: absolute;
-      top: 50%;
-      right: 0;
-      transform: translateY(-50%);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 9999px;
-      background: #fb5e12;
-      color: #fff;
-      box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
-      pointer-events: none;
-      opacity: 0;
-      z-index: 1;
-      transition: opacity 0.2s;
-    }
-    .team-group__scroller.has-more::after,
-    .team-group__scroller.has-more .team-group__more {
+    .team-group__scroller.has-more::after {
       opacity: 1;
     }
     .team-group__list > li {
@@ -640,11 +620,6 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
               );
             })}
           </ul>
-          <span class="team-group__more" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14M13 6l6 6-6 6"></path>
-            </svg>
-          </span>
           </div>
           </div>
           ))}
