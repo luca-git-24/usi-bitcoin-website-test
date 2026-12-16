@@ -38,4 +38,6 @@ Production URL: [https://bitcoinclub.ch](https://bitcoinclub.ch) (and `/en/` for
 
 ## Design references
 
+**Design guide (Italian):** [`docs/design-guide.md`](./docs/design-guide.md) — colours, typography, spacing, components and what not to do. Read it before any visual change.
+
 Screenshots from the Canva deck are in [`docs/reference/`](./docs/reference/). PDFs and source images remain in the repository root.
