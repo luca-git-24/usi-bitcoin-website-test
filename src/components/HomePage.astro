@@ -195,6 +195,24 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
         animation-play-state: running;
       }
     }
+
+    /* Team: ogni gruppo occupa tante colonne quante persone ha (max una riga),
+       così gruppi piccoli si affiancano invece di lasciare spazio vuoto. */
+    .team-group,
+    .team-group__list {
+      display: grid;
+      grid-template-columns: subgrid;
+      align-content: start;
+    }
+    .team-group {
+      grid-column: span var(--s2);
+    }
+    @media (min-width: 640px) {
+      .team-group { grid-column: span var(--s3); }
+    }
+    @media (min-width: 768px) {
+      .team-group { grid-column: span var(--s6); }
+    }
   </style>
 
   <!-- ═══ LIGHT SECTION ═══════════════════════════════════════════════════ -->
@@ -407,12 +425,16 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
           {team.intro && (
             <p class="mb-12 max-w-2xl text-sm text-ink/55">{team.intro}</p>
           )}
+          <div class="team-groups grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 md:grid-cols-6">
           {teamGroups.map((group) => (
-          <div class="mb-10 last:mb-0">
+          <div
+            class="team-group"
+            style={`--s2:${Math.min(group.members.length, 2)};--s3:${Math.min(group.members.length, 3)};--s6:${Math.min(group.members.length, 6)}`}
+          >
           {group.title && (
-            <h3 class="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-ink/45">{group.title}</h3>
+            <h3 class="col-span-full mb-4 text-xs font-bold uppercase tracking-[0.2em] text-ink/45">{group.title}</h3>
           )}
-          <ul class="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-6">
+          <ul class="team-group__list col-span-full gap-y-5">
             {group.members.map((m) => {
               const url = m.linkedinUrl?.trim();
               const Tag = url ? "a" : "div";
@@ -467,6 +489,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
           </ul>
           </div>
           ))}
+          </div>
         </div>
       </section>
     )}

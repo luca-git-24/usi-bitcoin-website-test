@@ -111,7 +111,11 @@
       { "name": "Valentina Benedini", "role": "Marketing Team", "area": "Marketing" },
       { "name": "Alessandro Ceretti", "role": "Marketing Team", "area": "Marketing" },
       { "name": "Emil Joshy", "role": "Education & Research", "area": "Education & Research" },
-      { "name": "Edoardo Spagnoli", "role": "Education & Research", "area": "Education & Research" }
+      { "name": "Edoardo Spagnoli", "role": "Education & Research", "area": "Education & Research" },
+      { "name": "Nome Cognome", "role": "Events Team", "area": "Events" },
+      { "name": "Nome Cognome", "role": "Events Team", "area": "Events" },
+      { "name": "Nome Cognome", "role": "Financial Markets Team", "area": "Financial Markets" },
+      { "name": "Nome Cognome", "role": "Financial Markets Team", "area": "Financial Markets" }
     ]
   },
   "seo": {
