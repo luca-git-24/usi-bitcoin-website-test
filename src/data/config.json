@@ -10,8 +10,8 @@
   "images": {
     "logo": "images/pos_hub_logo.jpeg",
     "hero": {
-      "desktop": "images/hero-lugano.webp",
-      "mobile": "images/hero-lugano-mobile.webp"
+      "sky": "images/sky.webp",
+      "hillsLake": "images/hills-lake.webp"
     }
   },
   "report": {
