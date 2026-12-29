@@ -432,17 +432,17 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                       <div
                         id={panelId}
                         data-panel
-                        class="invisible absolute inset-x-0 top-0 z-10 overflow-hidden rounded-xl border border-white/50 bg-black opacity-0 transition duration-200 data-[open]:visible data-[open]:opacity-100 motion-reduce:transition-none"
+                        class="invisible absolute right-4 top-14 z-10 w-64 translate-y-3 overflow-hidden rounded-xl bg-white opacity-0 shadow-card transition-[opacity,transform,visibility] duration-500 ease-out data-[open]:visible data-[open]:translate-y-0 data-[open]:opacity-100 motion-reduce:transition-none sm:w-72 lg:top-4"
                       >
                         <img
                           src={asset(card.image.trim())}
                           alt={card.panelImageAlt ?? ""}
                           width="960"
                           height="540"
-                          class="aspect-video w-full object-cover"
+                          class="aspect-[2/1] w-full object-cover"
                           loading="lazy"
                         />
-                        <p class="p-5 text-base leading-relaxed text-white/80 sm:p-6">{panelText}</p>
+                        <p class="p-5 text-base font-bold leading-relaxed text-ink">{panelText}</p>
                       </div>
                     </div>
                   );
@@ -878,12 +878,16 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
     };
 
     let lastPointer = "";
+    let closeTimer = 0;
     root.addEventListener("pointerdown", (e) => (lastPointer = e.pointerType));
     root.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") setOpen(true);
+      if (e.pointerType !== "mouse") return;
+      window.clearTimeout(closeTimer);
+      setOpen(true);
     });
     root.addEventListener("pointerleave", (e) => {
-      if (e.pointerType === "mouse") setOpen(false);
+      // Breve attesa: se il mouse esce e rientra subito, il riquadro non lampeggia.
+      if (e.pointerType === "mouse") closeTimer = window.setTimeout(() => setOpen(false), 120);
     });
     root.addEventListener("click", (e) => {
       // Con il mouse il riquadro è già aperto: il clic non deve chiuderlo.
