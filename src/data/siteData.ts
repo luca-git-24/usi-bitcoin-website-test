@@ -18,11 +18,6 @@ export function mergeSite(locale: LocaleSite) {
   assertSameLength(locale.partners.items, config.partners.items, "partners.items");
   assertSameLength(locale.team.members, config.team.members, "team.members");
   assertSameLength(
-    locale.cosaFacciamo.events,
-    config.cosaFacciamo.events,
-    "cosaFacciamo.events",
-  );
-  assertSameLength(
     locale.comeFacciamoComunita.cards,
     config.comeFacciamoComunita.cards,
     "comeFacciamoComunita.cards",
@@ -58,13 +53,6 @@ export function mergeSite(locale: LocaleSite) {
       })),
     },
     joinTeam: { ...locale.joinTeam, url: config.joinTeam.url },
-    cosaFacciamo: {
-      ...locale.cosaFacciamo,
-      events: locale.cosaFacciamo.events.map((ev, i) => ({
-        ...ev,
-        image: config.cosaFacciamo.events[i].image,
-      })),
-    },
     comeFacciamoComunita: {
       ...locale.comeFacciamoComunita,
       cards: locale.comeFacciamoComunita.cards.map((card, i) => ({
