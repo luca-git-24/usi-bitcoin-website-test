@@ -10,8 +10,8 @@
   "images": {
     "logo": "images/pos_hub_logo.jpeg",
     "hero": {
-      "desktop": "images/hero-lugano-desktop.svg",
-      "mobile": "images/hero-lugano-mobile.svg"
+      "desktop": "images/hero-lugano-chiaro-desktop.svg",
+      "mobile": "images/hero-lugano-chiaro-mobile.svg"
     }
   },
   "report": {
