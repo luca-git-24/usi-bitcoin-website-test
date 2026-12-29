@@ -325,7 +325,7 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
             <div class="grid gap-5 sm:grid-cols-2">
               {comeFacciamoComunita.cards.map((card) => {
                 const cardClass =
-                  "flex overflow-hidden rounded-xl border border-white/10 bg-white/5";
+                  "flex min-h-48 overflow-hidden rounded-xl border border-white/10 bg-white/5 md:min-h-56 lg:min-h-64";
                 const inner = (
                   <>
                     <div class="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
@@ -334,17 +334,15 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                       </span>
                       {card.date && <p class="mb-2 text-xs text-white/40">{card.date}</p>}
                       {card.details && (
-                        <p class="flex-1 text-[0.9rem] leading-relaxed text-white/65">{card.details}</p>
+                        <p class="text-base leading-relaxed text-white/80 lg:text-lg lg:leading-relaxed">{card.details}</p>
                       )}
                     </div>
-                    <div class="relative w-28 shrink-0 sm:w-32 md:w-36">
+                    <div class="relative w-28 shrink-0 sm:w-32 md:w-36 lg:w-52 xl:w-64">
                       {card.image?.trim() ? (
                         <img
                           src={asset(card.image.trim())}
                           alt=""
-                          width="144"
-                          height="192"
-                          class="h-full min-h-[8rem] w-full object-cover"
+                          class="absolute inset-0 h-full w-full object-cover"
                           loading="lazy"
                         />
                       ) : (
@@ -355,10 +353,6 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                           <span class="text-4xl font-black text-white/10">₿</span>
                         </div>
                       )}
-                      <div
-                        class="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/85 via-black/50 to-transparent"
-                        aria-hidden="true"
-                      />
                     </div>
                   </>
                 );
