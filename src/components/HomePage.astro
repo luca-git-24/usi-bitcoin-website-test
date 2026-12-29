@@ -13,7 +13,6 @@ interface Props {
 
 const { site, lang } = Astro.props;
 const asset = withBase;
-const en = lang === "en";
 
 const {
   brand,
@@ -326,7 +325,7 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
             <div class="grid gap-5 sm:grid-cols-2">
               {comeFacciamoComunita.cards.map((card) => {
                 const cardClass =
-                  "group flex overflow-hidden rounded-xl border border-white/10 bg-white/5 transition hover:border-white/50";
+                  "flex overflow-hidden rounded-xl border border-white/10 bg-white/5";
                 const inner = (
                   <>
                     <div class="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
@@ -337,9 +336,6 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                       {card.details && (
                         <p class="flex-1 text-[0.9rem] leading-relaxed text-white/65">{card.details}</p>
                       )}
-                      <span class="mt-5 text-sm font-bold text-white">
-                        {en ? "Learn More →" : "Scopri →"}
-                      </span>
                     </div>
                     <div class="relative w-28 shrink-0 sm:w-32 md:w-36">
                       {card.image?.trim() ? (
@@ -360,25 +356,14 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                         </div>
                       )}
                       <div
-                        class="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/85 via-black/50 to-transparent transition-opacity duration-300 group-hover:opacity-0"
+                        class="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/85 via-black/50 to-transparent"
                         aria-hidden="true"
                       />
                     </div>
                   </>
                 );
 
-                return card.url?.trim() ? (
-                  <a
-                    href={card.url.trim()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class={cardClass}
-                  >
-                    {inner}
-                  </a>
-                ) : (
-                  <article class={cardClass}>{inner}</article>
-                );
+                return <article class={cardClass}>{inner}</article>;
               })}
             </div>
           </div>
