@@ -23,28 +23,30 @@ const joinBtnClass =
   class="relative flex min-h-[calc(100svh-var(--site-header-height))] flex-col overflow-hidden md:min-h-[100svh]"
   aria-label={site.brand.title}
 >
-  <div class="hero-layer z-[1]" aria-hidden="true">
-    <picture>
-      <source media="(max-width: 767px)" srcset={asset(heroImages.mobile)} />
-      <img src={asset(heroImages.desktop)} alt="" fetchpriority="high" loading="eager" />
-    </picture>
+  <div data-parallax data-speed="0.05" class="hero-layer z-[1]" aria-hidden="true">
+    <img src={asset(heroImages.sky)} alt="" fetchpriority="high" loading="eager" />
   </div>
+  <div data-parallax data-speed="0.22" class="hero-layer z-[2]" aria-hidden="true">
+    <img src={asset(heroImages.hillsLake)} alt="" loading="eager" />
+  </div>
+
+  <div class="absolute inset-0 z-[4] bg-black/35 pointer-events-none" aria-hidden="true"></div>
 
   <div class="relative z-10 flex min-h-0 flex-1 flex-col pointer-events-none">
    <div
   data-parallax
   data-speed="0.2"
   data-parallax-stop="[data-hero-footer]"
-  class="pointer-events-none px-6 pb-8 pt-12 md:px-16 md:pb-28 md:pt-[25vh]"
+  class="pointer-events-none px-6 pt-12 md:px-16 md:pt-[25vh]"
 >
-      <div class="hero-copy pointer-events-auto flex w-full max-w-6xl flex-col items-center text-center text-ink mx-auto">
-        <h1 class="text-6xl font-medium uppercase leading-none tracking-tight text-ink md:text-8xl lg:text-9xl">
+      <div class="hero-copy pointer-events-auto flex w-full max-w-6xl flex-col items-center text-center text-white mx-auto">
+        <h1 class="text-6xl font-medium uppercase leading-none tracking-tight text-white drop-shadow-xl md:text-8xl lg:text-9xl">
           {site.brand.title}
         </h1>
-        <p class="mt-4 text-balance text-base font-extrabold tracking-wide text-ink md:text-lg">
+        <p class="mt-4 text-balance text-base font-extrabold tracking-wide text-white drop-shadow md:text-lg">
           {hero.tagline}
         </p>
-        <p class="mt-6 max-w-2xl text-balance md:whitespace-pre-line text-base font-normal leading-relaxed text-ink/80 md:mt-8 md:text-lg">
+        <p class="mt-6 max-w-2xl text-balance md:whitespace-pre-line text-base font-normal leading-relaxed text-white/80 drop-shadow md:mt-8 md:text-lg">
           {hero.description}
         </p>
         {
@@ -67,12 +69,13 @@ const joinBtnClass =
 <style>
   .hero-layer {
     position: absolute;
-    inset: 0;
+    inset: -10% 0;
+    will-change: transform;
   }
   .hero-layer img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 70% bottom;
+    object-position: center bottom;
   }
 </style>
