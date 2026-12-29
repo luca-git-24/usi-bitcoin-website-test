@@ -58,7 +58,6 @@ export function mergeSite(locale: LocaleSite) {
       cards: locale.comeFacciamoComunita.cards.map((card, i) => ({
         ...card,
         image: config.comeFacciamoComunita.cards[i].image,
-        url: config.comeFacciamoComunita.cards[i].url,
       })),
     },
     partners: {
