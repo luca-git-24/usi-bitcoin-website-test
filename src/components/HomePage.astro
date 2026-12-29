@@ -315,7 +315,7 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
 
       <!-- Beyond the classroom / Come facciamo comunità ─────────────────── -->
       {showComeFacciamoComunita && (
-        <section id="cosa-facciamo" class="relative z-[2] scroll-mt-14 px-4 py-16 md:scroll-mt-16 md:px-8 md:py-24">
+        <section id="cosa-facciamo" class="relative z-[2] scroll-mt-14 px-4 py-16 md:scroll-mt-16 md:px-8 md:py-20">
           <div class="mx-auto max-w-6xl">
             <h2 class="mb-12 text-4xl font-black uppercase leading-tight tracking-tight text-white md:text-6xl">
               <span>{comeFacciamoComunita.sectionTitle.before}</span>
@@ -325,7 +325,7 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
             <div class="grid gap-5 sm:grid-cols-2">
               {comeFacciamoComunita.cards.map((card) => {
                 const cardClass =
-                  "flex min-h-48 overflow-hidden rounded-xl border border-white/10 bg-white/5 md:min-h-56 lg:min-h-64";
+                  "flex min-h-40 overflow-hidden rounded-xl border border-white/10 bg-white/5";
                 const inner = (
                   <>
                     <div class="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
@@ -334,10 +334,10 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                       </span>
                       {card.date && <p class="mb-2 text-xs text-white/40">{card.date}</p>}
                       {card.details && (
-                        <p class="text-base leading-relaxed text-white/80 lg:text-lg lg:leading-relaxed">{card.details}</p>
+                        <p class="text-base leading-relaxed text-white/80">{card.details}</p>
                       )}
                     </div>
-                    <div class="relative w-28 shrink-0 sm:w-32 md:w-36 lg:w-52 xl:w-64">
+                    <div class="relative w-28 shrink-0 sm:w-32 md:w-36 lg:w-48 xl:w-56">
                       {card.image?.trim() ? (
                         <img
                           src={asset(card.image.trim())}
