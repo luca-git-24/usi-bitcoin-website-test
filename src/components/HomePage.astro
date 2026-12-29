@@ -368,7 +368,10 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
               <span>{comeFacciamoComunita.sectionTitle.after}</span>
             </h2>
             <div class="grid gap-5 sm:grid-cols-2">
-              {comeFacciamoComunita.cards.map((card) => {
+              {comeFacciamoComunita.cards.map((card, i) => {
+                // Con "panelText" la card apre un riquadro (foto + testo) invece di un link.
+                const panelText = card.panelText?.trim();
+                const panelId = `community-panel-${i}`;
                 const cardClass =
                   "group flex overflow-hidden rounded-xl border border-white/10 bg-white/5 transition hover:border-white/50";
                 const inner = (
@@ -381,9 +384,20 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                       {card.details && (
                         <p class="flex-1 text-[0.9rem] leading-relaxed text-white/65">{card.details}</p>
                       )}
-                      <span class="mt-5 text-sm font-bold text-white">
-                        {en ? "Learn More →" : "Scopri →"}
-                      </span>
+                      {panelText ? (
+                        <button
+                          type="button"
+                          aria-expanded="false"
+                          aria-controls={panelId}
+                          class="-mb-3 mt-2 min-h-[44px] self-start text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        >
+                          {en ? "Learn More →" : "Scopri →"}
+                        </button>
+                      ) : (
+                        <span class="mt-5 text-sm font-bold text-white">
+                          {en ? "Learn More →" : "Scopri →"}
+                        </span>
+                      )}
                     </div>
                     <div class="relative w-28 shrink-0 sm:w-32 md:w-36">
                       {card.image?.trim() ? (
@@ -410,6 +424,29 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                     </div>
                   </>
                 );
+
+                if (panelText) {
+                  return (
+                    <div class="relative cursor-pointer" data-hover-panel>
+                      <article class={`${cardClass} h-full`}>{inner}</article>
+                      <div
+                        id={panelId}
+                        data-panel
+                        class="invisible absolute inset-x-0 top-0 z-10 overflow-hidden rounded-xl border border-white/50 bg-black opacity-0 transition duration-200 data-[open]:visible data-[open]:opacity-100 motion-reduce:transition-none"
+                      >
+                        <img
+                          src={asset(card.image.trim())}
+                          alt={card.panelImageAlt ?? ""}
+                          width="960"
+                          height="540"
+                          class="aspect-video w-full object-cover"
+                          loading="lazy"
+                        />
+                        <p class="p-5 text-base leading-relaxed text-white/80 sm:p-6">{panelText}</p>
+                      </div>
+                    </div>
+                  );
+                }
 
                 return card.url?.trim() ? (
                   <a
@@ -826,3 +863,41 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
   </script>
 
 </Layout>
+
+<script>
+  // Riquadri di "Come facciamo comunità": si aprono al passaggio del mouse,
+  // al tocco oppure da tastiera (Invio). Esc o un tocco fuori li chiude.
+  document.querySelectorAll<HTMLElement>("[data-hover-panel]").forEach((root) => {
+    const panel = root.querySelector<HTMLElement>("[data-panel]");
+    const button = root.querySelector<HTMLButtonElement>("button");
+    if (!panel || !button) return;
+
+    const setOpen = (open: boolean) => {
+      panel.toggleAttribute("data-open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+
+    let lastPointer = "";
+    root.addEventListener("pointerdown", (e) => (lastPointer = e.pointerType));
+    root.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") setOpen(true);
+    });
+    root.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") setOpen(false);
+    });
+    root.addEventListener("click", (e) => {
+      // Con il mouse il riquadro è già aperto: il clic non deve chiuderlo.
+      if (e.detail > 0 && lastPointer === "mouse") return;
+      setOpen(!panel.hasAttribute("data-open"));
+    });
+    root.addEventListener("focusout", (e) => {
+      if (!root.contains(e.relatedTarget as Node | null) && !root.matches(":hover")) setOpen(false);
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (!root.contains(e.target as Node)) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  });
+</script>

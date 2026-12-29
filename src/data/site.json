@@ -44,9 +44,11 @@
     },
     "cards": [
       {
-        "title": "COMING SOON",
+        "title": "Eventi",
         "date": "",
-        "details": "Talks, workshop e panel aperti a tutti gli studenti USI."
+        "details": "Talks, workshop e panel aperti a tutti gli studenti USI.",
+        "panelText": "Ai nostri talk, workshop e panel si parla di Bitcoin, economia e finanza digitale. Puoi ascoltare, fare domande e conoscere altri studenti con i tuoi stessi interessi.",
+        "panelImageAlt": "Relatore di spalle davanti a un'aula piena di studenti durante un evento del club"
       },
       {
         "title": "COMING SOON",
